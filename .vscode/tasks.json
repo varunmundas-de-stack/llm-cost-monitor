@@ -1,0 +1,85 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "LLM Cost Monitor (background)",
+      "type": "shell",
+      "command": "python src/monitor.py --limit ${input:budgetLimit} --project ${workspaceFolderBasename}",
+      "isBackground": true,
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "silent", "panel": "dedicated", "group": "monitors" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dashboard — interactive menu",
+      "type": "shell",
+      "command": "python src/dashboard.py",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dashboard — cost by provider (bar)",
+      "type": "shell",
+      "command": "python src/dashboard.py --chart bar",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dashboard — daily trend (line)",
+      "type": "shell",
+      "command": "python src/dashboard.py --chart line",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dashboard — cost by model",
+      "type": "shell",
+      "command": "python src/dashboard.py --chart model",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dashboard — cost by caller",
+      "type": "shell",
+      "command": "python src/dashboard.py --chart caller",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dashboard — export CSV (30 days)",
+      "type": "shell",
+      "command": "python src/dashboard.py --csv",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dashboard — summary table",
+      "type": "shell",
+      "command": "python src/dashboard.py --summary",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Demo Session",
+      "type": "shell",
+      "command": "python demo_session.py",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "List All Providers & Pricing",
+      "type": "shell",
+      "command": "python src/monitor.py --providers",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "budgetLimit",
+      "description": "Daily budget limit in USD",
+      "default": "0.50",
+      "type": "promptString"
+    }
+  ]
+}

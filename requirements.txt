@@ -1,0 +1,10 @@
+# Optional: desktop toast notifications
+plyer>=2.1.0
+
+# Required for CLI charts in dashboard.py
+plotext>=5.2.0
+
+# Optional: SDK helpers in cost_tracker.py
+# anthropic>=0.40.0
+# openai>=1.50.0
+# google-generativeai>=0.8.0

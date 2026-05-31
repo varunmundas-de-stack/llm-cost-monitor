@@ -1,0 +1,17 @@
+# Usage data
+cost_log.jsonl
+*.jsonl
+~/.llm_cost_monitor/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Env
+.env
+
+# OS
+.DS_Store
+Thumbs.db
